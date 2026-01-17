@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Table using jQuery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First</th>
+      <th scope="col">Last</th>
+      <th scope="col">Age</th>
+      <th scope="col">Handle</th>
+    </tr>
+  </thead>
+  <tbody id="table-Body">
+  </tbody>
+</table>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+        integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+    <!-- MDB -->
+    <script type="text/javascript"
+        src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.3.0/mdb.umd.min.js"></script>
+    <script src="product.js"></script>
+
+
+
+
+    <script>
+
+        let data = [
+            { first: "John", age:23, last: "Doe", handle: "@johndoe" },
+            { first: "Jane", age:28, last: "Smith", handle: "@janesmith" },
+            { first: "Mike", age:30, last: "Johnson", handle: "@mikejohnson" },
+            { first: "Emily", age:25, last: "Brown", handle: "@emilybrown" },
+            { first: "David", age:35, last: "Taylor", handle: "@davtaylor" },
+            { first: "Sarah", age:27, last: "Wilson", handle: "@sarahwilson" },
+            { first: "James", age:40, last: "Anderson", handle: "@jamesanderson" },
+            { first: "Jessica", age:32, last: "Thomas", handle: "@jessicathomas" },
+            { first: "Daniel", age:29, last: "Jackson", handle: "@danieljackson" },
+            { first: "Laura", age:31, last: "White", handle: "@laurawhite" }
+        ];
+
+        data.map((el, index)=>{
+            document.getElementById("table-Body").innerHTML+=`
+            <th>${index+1}</th>
+            <td>${el.first}</td>
+            <td>${el.last}</td>
+            <td>${el.age}</td>
+            <td>${el.handle}</td>`
+        })
+        
+        console.log(data);
+
+    </script>
+</body>
+
+</html>

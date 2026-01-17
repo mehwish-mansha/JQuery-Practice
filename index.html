@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        .box {
+            background-color: tomato;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-left: 50px;
+        }
+
+        .passwordInput {
+            position: relative;
+
+        }
+
+        .eyeOpenIcon {
+            position: absolute;
+            right: 20px;
+            bottom: 7px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    
+
+
+
+
+    <div id="box" class="box"></div>
+
+    <button id="btn" class="btn btn-outline-primary">Hide Me</button>
+    <button id="btn1" class="btn btn-outline-primary">Show Me</button>
+    <button id="btn2" class="btn btn-outline-primary">Toggle Me</button>
+
+
+    <div class="container">
+        <div class="passwordInput">
+            <br>
+            <input class="form-control " type="password" id="inp">
+            <span id="eyeIcon" class="eyeOpenIcon"><i class="fa-solid fa-eye-slash"></i></span>
+        </div>
+        <br>
+
+        <button id="inpBtn" class="btn btn-primary" disabled>Submit</button>
+    </div>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
+    <!-- MDB -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.3.0/mdb.min.css" rel="stylesheet" />
+
+
+
+    <script>
+
+
+        $(document).ready(() => {
+
+            // console.log($('#box'))
+            // console.log($('#btn'))
+
+
+            $('#btn').click(() => {
+                $('#box').hide(4000);
+            });
+
+            $('#btn1').click(() => {
+                $('#box').show(2000);
+            });
+
+
+            $('#btn2').click(() => {
+                $('#box').toggle(2000);
+            });
+
+
+            $('#eyeIcon').click(() => {
+
+                if ($('#inp').attr('type') == 'password') {
+                    $('#inp').attr('type', "text")
+                    $("#eyeIcon").html(`<i class="fa-solid fa-eye"></i>`)
+                }
+                else if ($('#inp').attr('type') == 'text') {
+                    $("#eyeIcon").html(`<i class="fa-solid fa-eye-slash"></i>`)
+                    $('#inp').attr('type', "password")
+                }
+
+                console.log($('#inp').attr('type'))
+            });
+
+
+
+            $('#inp').on('keyup', () => {
+
+                console.log($('#inp').val())
+                if ($('#inp').val() != '') {
+                    $("#inpBtn").removeAttr("disabled")
+
+                }
+                else if ($('#inp').val() == '') {
+
+                    $("#inpBtn").attr("disabled", "disabled")
+                }
+            })
+        });
+
+
+
+    </script>
+
+    
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+        integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+    <!-- MDB -->
+    <script type="text/javascript"
+        src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.3.0/mdb.umd.min.js"></script>
+
+
+    
+    <!-- <script src="main.js"></script> -->
+
+
+
+
+</body>
+
+</html>
